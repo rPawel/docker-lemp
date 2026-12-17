@@ -1,7 +1,12 @@
 FROM rpawel/ubuntu:noble
 
 RUN apt -q -y update \
- && add-apt-repository ppa:ondrej/php -y \
+ && DEBIAN_FRONTEND=noninteractive apt install -y -q --no-install-recommends ca-certificates curl \
+ && curl -fsSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb \
+ && dpkg -i /tmp/debsuryorg-archive-keyring.deb \
+ && rm -f /tmp/debsuryorg-archive-keyring.deb \
+ && . /etc/os-release \
+ && echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ ${VERSION_CODENAME} main" > /etc/apt/sources.list.d/php.list \
  && apt -q -y update \
  && apt dist-upgrade -y --no-install-recommends \
  && DEBIAN_FRONTEND=noninteractive apt install -y -q --no-install-recommends \
